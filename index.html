@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090608" />
+  <meta name="description" content="A little corner of the internet." />
+  <title>Abu — after dark</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=glass-2026-01" />
+</head>
+<body>
+  <div class="background">
+    <video id="background-video" autoplay muted loop playsinline>
+      <source src="assets/background.mp4" type="video/mp4" />
+    </video>
+    <div class="grain"></div><div class="vignette"></div>
+  </div>
+
+  <div class="topline"><span class="topline-right">• <span id="full-name">Abdullah Azam</span></span></div>
+
+  <main class="stage visible" id="stage" aria-hidden="false">
+    <section class="profile-card">
+      <div class="profile-content">
+        <div class="avatar-wrap">
+          <img id="avatar" src="assets/avatar.jpg" alt="Abu's profile picture" />
+          <span class="status-dot" title="Online"></span>
+        </div>
+        <h1 id="username">Abu<span class="period">.</span></h1>
+        <p class="bio" id="bio"></p>
+
+        <div class="socials" id="socials" aria-label="Social links"></div>
+
+        <div class="divider"><span>✦</span></div>
+        <div class="track-row" aria-label="Music player">
+          <div class="cover-wrap"><img id="cover" src="assets/cover.jpg" alt="Track artwork" /></div>
+          <div class="track-info">
+            <span class="track-label" id="track-count">01 / 04</span>
+            <strong id="track-title">A little night music</strong>
+            <span id="track-artist">Add your favourite track</span>
+          </div>
+          <button class="next-btn" id="next" aria-label="Next song" title="Next song">›</button>
+          <button class="play-btn" id="play" aria-label="Play music" title="Play / pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 0 1 0 1.8l-9 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg>
+          </button>
+          <button class="sound-toggle" id="sound-toggle" aria-label="Mute music" title="Mute / unmute">♫ <span>MUTE</span></button>
+        </div>
+        <div class="progress-wrap"><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek track"></div>
+      </div>
+    </section>
+    <aside class="discord-status" id="discord-status" aria-live="polite" style="position:fixed;right:20px;bottom:38px;left:auto;">
+      <img id="discord-avatar" alt="Discord avatar" />
+      <span class="discord-dot" id="discord-dot"></span>
+      <div><strong id="discord-name">Discord</strong><small id="discord-activity">Loading status…</small></div>
+    </aside>
+    <p class="footer-note">if you found this, you were meant to. <span>♡</span></p>
+  </main>
+
+  <div class="enter-screen" id="enter-screen" aria-hidden="true">
+    <div class="enter-content">
+      <span class="enter-kicker">A QUIET PLACE ON THE INTERNET</span>
+      <h2>Enter <em>my world.</em></h2>
+      <button id="enter" class="enter-button" type="button"><span>ENTER</span><span class="enter-arrow">↗</span></button>
+      <p>BEST EXPERIENCED WITH SOUND</p>
+    </div>
+    <span class="enter-corner">ABU · PERSONAL SPACE</span>
+  </div>
+
+  <audio id="audio" preload="auto" autoplay></audio>
+  <canvas id="visualizer" width="1" height="1" aria-hidden="true" style="display:none"></canvas>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
